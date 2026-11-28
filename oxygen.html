@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyên Tố Oxy (O) - Hơi Thở Của Sự Sống</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Phông chữ Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Cấu hình Tailwind mở rộng -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e32',
+                            900: '#0f172a',
+                            950: '#070b14',
+                        },
+                        cyan: {
+                            450: '#00b4d8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950 overflow-x-hidden">
+
+    <!-- Thanh Điều Hướng (Navbar) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo / Ký hiệu nguyên tố -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-slate-950 font-extrabold text-lg shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+                        O
+                    </div>
+                    <div>
+                        <span class="font-bold text-white tracking-tight text-lg">OXYGEN</span>
+                        <span class="hidden sm:inline-block text-xs text-cyan-400 font-medium ml-1.5 px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-800/50">Z = 8</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#hero" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/60 transition-colors">Tổng quan</a>
+                    <a href="#properties" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/60 transition-colors">Tính chất & Thù hình</a>
+                    <a href="#biology" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/60 transition-colors">Sinh học & Sự sống</a>
+                    <a href="#applications" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/60 transition-colors">Ứng dụng</a>
+                    <a href="#history" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-cyan-400 hover:bg-slate-900/60 transition-colors">Lịch sử</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#hero" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Tổng quan</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Tính chất & Thù hình</a>
+            <a href="#biology" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Sinh học & Sự sống</a>
+            <a href="#applications" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Ứng dụng</a>
+            <a href="#history" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-cyan-400">Lịch sử</a>
+        </div>
+    </header>
+
+    <!-- 1. PHẦN HERO & MÔ HÌNH QUỸ ĐẠO BOHR 2D -->
+    <section id="hero" class="relative pt-24 pb-16 md:pt-32 md:pb-24 overflow-hidden">
+        <!-- Hiệu ứng ánh sáng nền -->
+        <div class="absolute top-20 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Cột thông tin tổng quan (7 cột trên màn hình lớn) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-700/50 text-cyan-300 text-xs sm:text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                        Phi kim hoạt động mạnh • Nhóm VIA (Chalcogen) • Chu kỳ 2
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+                        Nguyên Tố <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500">Oxy (Oxygen)</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Là nguyên tố phổ biến thứ ba trong vũ trụ và chiếm gần một nửa khối lượng lớp vỏ Trái Đất. Oxy đóng vai trò cốt lõi trong quá trình hô hấp tế bào, duy trì sự sống sinh quyển và là tác nhân oxy hóa không thể thiếu trong tự nhiên lẫn công nghiệp hiện đại.
+                    </p>
+
+                    <!-- Bảng thẻ thông số nguyên tử chuẩn -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Ký hiệu</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-cyan-400 mt-1">O</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Oxygenium</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Số hiệu (Z)</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white mt-1">8</div>
+                            <div class="text-xs text-slate-500 mt-0.5">8 Proton, 8 Electron</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Nguyên tử khối</div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-sky-400 mt-1">15.999</div>
+                            <div class="text-xs text-slate-500 mt-0.5">đơn vị u (g/mol)</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+                            <div class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Cấu hình e⁻</div>
+                            <div class="text-base sm:text-lg font-bold text-blue-300 mt-2">1s² 2s² 2p⁴</div>
+                            <div class="text-xs text-slate-500 mt-1">Lớp vỏ: 2, 6</div>
+                        </div>
+                    </div>
+
+                    <!-- Thông số bổ sung nhanh -->
+                    <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-400 pt-2 border-t border-slate-800/80">
+                        <div><strong class="text-slate-200">Độ âm điện:</strong> 3.44 (Thang Pauling)</div>
+                        <div><strong class="text-slate-200">Số oxi hóa phổ biến:</strong> -2 (và -1, +2)</div>
+                        <div><strong class="text-slate-200">Đồng vị bền:</strong> ¹⁶O (99.76%), ¹⁷O, ¹⁸O</div>
+                    </div>
+                </div>
+
+                <!-- Cột Mô Hình Quỹ Đạo Bohr 2D Tương Tác (5 cột trên màn hình lớn) -->
+                <div class="lg:col-span-5">
+                    <div class="p-5 sm:p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-2xl shadow-cyan-950/30">
+                        <div class="flex items-center justify-between mb-3">
+                            <div>
+                                <h2 class="text-base font-bold text-white">Mô Hình Nguyên Tử Bohr (2D)</h2>
+                                <p class="text-xs text-slate-400">Hạt nhân (8p, 8n) & 8 Electron trên 2 lớp vỏ</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-cyan-400 text-xs font-mono">2 e⁻ | 6 e⁻</span>
+                        </div>
+
+                        <!-- Vùng chứa Canvas đáp ứng kích thước -->
+                        <div id="bohr-container" class="relative w-full aspect-square max-w-[360px] mx-auto my-2 rounded-2xl bg-slate-950/90 border border-slate-800/80 overflow-hidden">
+                            <canvas id="bohrCanvas" class="block w-full h-full"></canvas>
+                        </div>
+
+                        <!-- Bộ điều khiển tương tác mô hình Bohr -->
+                        <div class="mt-4 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button id="toggle-anim-btn" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-xs transition-colors cursor-pointer">
+                                    Tạm dừng
+                                </button>
+                                <button id="toggle-labels-btn" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs transition-colors cursor-pointer">
+                                    Ẩn nhãn lớp
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <label for="speed-slider" class="text-xs text-slate-400">Tốc độ:</label>
+                                <input id="speed-slider" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 accent-cyan-400 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <!-- Chú giải màu sắc hạt -->
+                        <div class="mt-3 flex items-center justify-center gap-5 text-xs text-slate-400">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span> Proton (8)
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-slate-400 inline-block"></span> Neutron (8)
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400 inline-block"></span> Electron (8)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. TÍNH CHẤT VẬT LÝ, HÓA HỌC & CÁC DẠNG THÙ HÌNH -->
+    <section id="properties" class="py-16 md:py-24 bg-slate-900/40 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Đặc trưng vật chất</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Tính Chất Vật Lý, Hóa Học & Dạng Thù Hình</h2>
+                <p class="text-slate-400 mt-3 text-base">
+                    Oxy sở hữu những đặc tính vật lý thú vị ở nhiệt độ thấp cùng khả năng phản ứng hóa học mạnh mẽ tạo nên sự đa dạng của các hợp chất oxit trên Trái Đất.
+                </p>
+            </div>
+
+            <!-- Lưới Tính chất Vật lý & Hóa học -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <!-- Thẻ Tính Chất Vật Lý -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-cyan-500/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Tính Chất Vật Lý</h3>
+                    <ul class="space-y-3.5 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0"></span>
+                            <span><strong>Trạng thái tiêu chuẩn:</strong> Chất khí không màu, không mùi, không vị, nặng hơn không khí khoảng 1.1 lần (tỷ khối d ≈ 1.429 g/L ở 0°C).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0"></span>
+                            <span><strong>Chuyển pha đặc biệt:</strong> Hóa lỏng ở <span class="text-cyan-300 font-semibold">-183°C</span> (90.19 K) tạo chất lỏng màu xanh nhạt; hóa rắn ở <span class="text-cyan-300 font-semibold">-218.8°C</span> (54.36 K).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0"></span>
+                            <span><strong>Tính thuận từ (Paramagnetism):</strong> Do có 2 electron độc thân trong orbital phân tử, Oxy lỏng bị hút mạnh bởi nam châm.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0"></span>
+                            <span><strong>Độ tan trong nước:</strong> Ít tan trong nước (khoảng 31 mL khí O₂ hòa tan trong 1 lít nước ở 20°C), nhưng đủ để duy trì toàn bộ hệ sinh thái thủy sinh.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Thẻ Tính Chất Hóa Học -->
+                <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-blue-500/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">Tính Chất Hóa Học</h3>
+                    <ul class="space-y-3.5 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0"></span>
+                            <span><strong>Chất oxy hóa mạnh:</strong> Với độ âm điện 3.44 (chỉ đứng sau Flo), Oxy dễ dàng nhận thêm 2 electron để đạt cấu hình bền vững của khí hiếm Neon.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0"></span>
+                            <span><strong>Tác dụng với kim loại:</strong> Phản ứng với hầu hết kim loại (trừ Au, Pt) tạo thành oxit bazơ hoặc oxit lưỡng tính (VD: <code class="text-cyan-300 bg-slate-800 px-1.5 py-0.5 rounded">3Fe + 2O₂ → Fe₃O₄</code>).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0"></span>
+                            <span><strong>Tác dụng với phi kim:</strong> Phản ứng trực tiếp với C, S, P, H₂ khi đun nóng tạo oxit axit hoặc nước (VD: <code class="text-cyan-300 bg-slate-800 px-1.5 py-0.5 rounded">2H₂ + O₂ → 2H₂O</code>).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400 mt-2 shrink-0"></span>
+                            <span><strong>Phản ứng cháy hợp chất:</strong> Duy trì sự cháy của các hợp chất hữu cơ (hydrocacbon, cồn) giải phóng năng lượng nhiệt lớn.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- So Sánh Tương Tác Các Dạng Thù Hình (O2 và O3) -->
+            <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/30 border border-slate-800">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Các Dạng Thù Hình Của Oxy</h3>
+                        <p class="text-sm text-slate-400 mt-1">Chọn từng dạng thù hình để xem cấu trúc phân tử SVG và đặc điểm riêng biệt</p>
+                    </div>
+                    <!-- Nút chuyển đổi O2 / O3 -->
+                    <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800 self-start">
+                        <button id="btn-o2" onclick="selectAllotrope('o2')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500 text-slate-950 transition-all cursor-pointer">
+                            Dioxy (O₂)
+                        </button>
+                        <button id="btn-o3" onclick="selectAllotrope('o3')" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+                            Ozone (O₃)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Minh họa phân tử SVG -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center p-6 rounded-2xl bg-slate-950/80 border border-slate-800/80 min-h-[220px]">
+                        <div id="allotrope-svg-container" class="w-full max-w-[260px] flex items-center justify-center">
+                            <!-- SVG được render động qua JS -->
+                        </div>
+                        <span id="allotrope-formula-badge" class="mt-3 px-3 py-1 rounded-full bg-cyan-950 text-cyan-300 text-xs font-mono border border-cyan-800/50">
+                            Liên kết đôi O=O • Độ dài 121 pm
+                        </span>
+                    </div>
+
+                    <!-- Chi tiết dạng thù hình -->
+                    <div id="allotrope-details" class="lg:col-span-7 space-y-4">
+                        <h4 id="allotrope-title" class="text-xl font-bold text-cyan-400">Dioxy (O₂) — Khí Oxy Thông Thường</h4>
+                        <p id="allotrope-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Là dạng thù hình bền vững nhất của nguyên tố Oxy ở điều kiện thường, chiếm khoảng 20.95% thể tích khí quyển Trái Đất. Phân tử gồm hai nguyên tử Oxy liên kết cộng hóa trị với nhau.
+                        </p>
+                        <div id="allotrope-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">Màu sắc & Mùi</span>
+                                <span class="text-sm font-semibold text-white">Không màu, không mùi</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">Độ bền & Hoạt tính</span>
+                                <span class="text-sm font-semibold text-white">Bền vững, cần nhiệt độ để khơi mào phản ứng</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">Vai trò chính</span>
+                                <span class="text-sm font-semibold text-white">Hô hấp sinh vật, duy trì sự cháy</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                                <span class="text-xs text-slate-400 block">Nhiệt độ sôi</span>
+                                <span class="text-sm font-semibold text-white">-182.96 °C</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. VAI TRÒ SINH HỌC VÀ CHU TRÌNH SỰ SỐNG -->
+    <section id="biology" class="py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Sinh quyển & Tự nhiên</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Vai Trò Sinh Học & Chu Trình Oxy</h2>
+                <p class="text-slate-400 mt-3 text-base">
+                    Oxy là mắt xích trung tâm kết nối năng lượng Mặt Trời với sự sống thông qua hai quá trình sinh hóa đối nghịch nhưng cân bằng hoàn hảo: Quang hợp và Hô hấp tế bào.
+                </p>
+            </div>
+
+            <!-- 3 Cột nội dung sinh học -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Quang hợp -->
+                <div class="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-700/40 text-emerald-400 text-xs font-semibold mb-4">
+                            Nguồn sản sinh O₂
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Quang Hợp Ở Thực Vật</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Thực vật xanh, tảo và vi khuẩn lam hấp thụ ánh sáng Mặt Trời để chuyển hóa khí CO₂ và nước thành đường glucose nuôi sống cơ thể, đồng thời giải phóng khí O₂ tinh khiết vào bầu khí quyển.
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-xs font-mono text-emerald-300 text-center">
+                        6CO₂ + 6H₂O + Ánh sáng → C₆H₁₂O₆ + 6O₂↑
+                    </div>
+                </div>
+
+                <!-- Hô hấp tế bào -->
+                <div class="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-700/40 text-cyan-400 text-xs font-semibold mb-4">
+                            Giải phóng năng lượng ATP
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Hô Hấp Tế Bào</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Trong ty thể của tế bào nhân thực, Oxy đóng vai trò là chất nhận electron cuối cùng trong chuỗi chuyền electron, giúp oxy hóa hoàn toàn glucose để tạo ra năng lượng ATP duy trì mọi hoạt động sống.
+                        </p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-xs font-mono text-cyan-300 text-center">
+                        C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Năng lượng
+                    </div>
+                </div>
+
+                <!-- Phân bố trong tự nhiên -->
+                <div class="p-6 rounded-3xl bg-slate-900/70 border border-slate-800 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-sky-700/40 text-sky-400 text-xs font-semibold mb-4">
+                            Trữ lượng tự nhiên
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Chu Trình Oxy Toàn Cầu</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Oxy luân chuyển liên tục giữa ba bể chứa lớn: Khí quyển (20.95% thể tích không khí), Thủy quyển (chiếm 88.8% khối lượng nước biển) và Thạch quyển (46.6% khối lượng vỏ Trái Đất dưới dạng silicat và oxit).
+                        </p>
+                    </div>
+                    <div class="space-y-2 pt-2">
+                        <div class="flex justify-between text-xs text-slate-400">
+                            <span>Nước đại dương (H₂O)</span>
+                            <span class="text-sky-400 font-semibold">88.8% khối lượng</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="bg-sky-400 h-full rounded-full" style="width: 88.8%"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-slate-400 pt-1">
+                            <span>Vỏ Trái Đất (Oxit/Silicat)</span>
+                            <span class="text-cyan-400 font-semibold">46.6% khối lượng</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="bg-cyan-400 h-full rounded-full" style="width: 46.6%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ỨNG DỤNG THỰC TIỄN TRONG ĐỜI SỐNG & CÔNG NGHIỆP -->
+    <section id="applications" class="py-16 md:py-24 bg-slate-900/40 border-y border-slate-800/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-12">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Khoa học & Đời sống</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Ứng Dụng Thực Tiễn Của Oxy</h2>
+                <p class="text-slate-400 mt-3 text-base">
+                    Từ những phòng cấp cứu y tế cho đến bệ phóng tên lửa vũ trụ, Oxy tinh khiết được sản xuất hàng trăm triệu tấn mỗi năm bằng phương pháp chưng cất phân đoạn không khí lỏng.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Ứng dụng 1: Y tế -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Y Tế & Chăm Sóc Sức Khỏe</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Hỗ trợ hô hấp cho bệnh nhân suy hô hấp, phẫu thuật gây mê, điều trị oxy cao áp (HBOT) giúp phục hồi mô tổn thương và hỗ trợ thợ lặn giảm áp.
+                    </p>
+                </div>
+
+                <!-- Ứng dụng 2: Luyện kim -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Công Nghiệp Luyện Kim</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Chiếm hơn 55% sản lượng Oxy công nghiệp. Thổi Oxy tinh khiết vào lò cao giúp đốt cháy tạp chất cacbon, lưu huỳnh, nâng cao hiệu suất luyện thép chất lượng cao.
+                    </p>
+                </div>
+
+                <!-- Ứng dụng 3: Hàng không vũ trụ -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Hàng Không & Vũ Trụ</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Oxy lỏng (LOX) là chất oxy hóa tiêu chuẩn kết hợp với hydro lỏng hoặc dầu hỏa RP-1 làm nhiên liệu đẩy tên lửa vũ trụ, đồng thời cung cấp dưỡng khí cho phi hành gia.
+                    </p>
+                </div>
+
+                <!-- Ứng dụng 4: Xử lý nước & Môi trường -->
+                <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800 hover:-translate-y-1 hover:border-cyan-500/40 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Xử Lý Nước & Môi Trường</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Sục khí Oxy và sử dụng khí Ozone (O₃) để khử trùng nước sinh hoạt, phân hủy chất thải hữu cơ độc hại trong nước thải mà không để lại dư lượng hóa chất.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LỊCH SỬ KHÁM PHÁ NGUYÊN TỐ OXY -->
+    <section id="history" class="py-16 md:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-cyan-400 font-semibold text-sm uppercase tracking-wider">Dấu ấn lịch sử hóa học</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Hành Trình Khám Phá Oxy</h2>
+                <p class="text-slate-400 mt-3 text-base">
+                    Cuộc cách mạng hóa học thế kỷ 18 gắn liền với ba nhà khoa học vĩ đại đã giải mã bản chất của sự cháy và khí Oxy.
+                </p>
+            </div>
+
+            <!-- Dòng thời gian (Timeline) -->
+            <div class="relative border-l-2 border-cyan-800/60 ml-4 md:ml-8 space-y-10">
+                
+                <!-- Mốc 1: Carl Wilhelm Scheele -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-400 ring-4 ring-slate-950"></span>
+                    <div class="p-6 rounded-3xl bg-slate-900/80 border border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Carl Wilhelm Scheele</h3>
+                            <span class="px-3 py-1 rounded-full bg-cyan-950 text-cyan-300 text-xs font-semibold border border-cyan-800/50">1771 – 1772 • Thụy Điển</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Nhà hóa học người Thụy Điển là người đầu tiên điều chế được khí Oxy bằng cách nung nóng thủy ngân oxit (HgO) và nhiều hợp chất nitrat khác. Ông gọi loại khí này là <strong>"khí lửa" (fire air)</strong> vì nó duy trì sự cháy mạnh mẽ. Tuy nhiên, công trình của ông bị trì hoãn xuất bản đến tận năm 1777.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 2: Joseph Priestley -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-sky-400 ring-4 ring-slate-950"></span>
+                    <div class="p-6 rounded-3xl bg-slate-900/80 border border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Joseph Priestley</h3>
+                            <span class="px-3 py-1 rounded-full bg-sky-950 text-sky-300 text-xs font-semibold border border-sky-800/50">Tháng 8 / 1774 • Anh Quốc</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            Độc lập với Scheele, nhà khoa học người Anh Joseph Priestley dùng thấu kính hội tụ ánh sáng Mặt Trời vào thủy ngân(II) oxit đặt trong ống thủy tinh. Ông nhận thấy ngọn nến cháy sáng rực và chuột sống lâu hơn trong loại khí mới này. Vì công bố phát hiện sớm nhất (năm 1775), ông thường được vinh danh là người phát hiện ra Oxy.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Mốc 3: Antoine Lavoisier -->
+                <div class="relative pl-8 md:pl-12">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-blue-500 ring-4 ring-slate-950"></span>
+                    <div class="p-6 rounded-3xl bg-slate-900/80 border border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Antoine-Laurent de Lavoisier</h3>
+                            <span class="px-3 py-1 rounded-full bg-blue-950 text-blue-300 text-xs font-semibold border border-blue-800/50">1777 • Pháp</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                            "Cha đẻ của hóa học hiện đại" đã thực hiện các thí nghiệm định lượng chính xác, bác bỏ thuyết "Phlogiston" lỗi thời và chứng minh bản chất thực sự của sự cháy và hô hấp. Năm 1777, ông đặt tên nguyên tố này là <strong>Oxygen</strong> (từ tiếng Hy Lạp <em>oxys</em> nghĩa là "axit" và <em>genes</em> nghĩa là "tạo thành").
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Chân trang (Footer) -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 font-bold text-sm">
+                    O
+                </div>
+                <span class="text-sm text-slate-400">Tài liệu khoa học trực quan về Nguyên tố Oxy (Z = 8)</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Thiết kế chuẩn hóa học hiện đại • Tương thích đa thiết bị
+            </div>
+        </div>
+    </footer>
+
+    <!-- MÃ JAVASCRIPT XỬ LÝ MÔ HÌNH BOHR 2D & TƯƠNG TÁC -->
+    <script>
+        // ==========================================
+        // 1. ĐIỀU HƯỚNG MOBILE MENU
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ==========================================
+        // 2. MÔ HÌNH QUỸ ĐẠO NGUYÊN TỬ BOHR 2D (CANVAS)
+        // ==========================================
+        const canvas = document.getElementById('bohrCanvas');
+        const ctx = canvas.getContext('2d');
+        const container = document.getElementById('bohr-container');
+
+        let isAnimating = true;
+        let showLabels = true;
+        let speedMultiplier = 1.0;
+        let angleShell1 = 0;
+        let angleShell2 = 0;
+
+        // Dữ liệu vị trí cố định tương đối của 8 Proton và 8 Neutron trong hạt nhân
+        const nucleons = [
+            { dx: -6, dy: -5, type: 'p' }, { dx: 6, dy: -4, type: 'n' },
+            { dx: -5, dy: 6, type: 'n' },  { dx: 5, dy: 5, type: 'p' },
+            { dx: 0, dy: -8, type: 'p' },  { dx: 0, dy: 8, type: 'n' },
+            { dx: -9, dy: 1, type: 'p' },  { dx: 9, dy: 0, type: 'n' },
+            { dx: -3, dy: -2, type: 'n' }, { dx: 3, dy: -2, type: 'p' },
+            { dx: -3, dy: 3, type: 'p' },  { dx: 3, dy: 3, type: 'n' },
+            { dx: -7, dy: -7, type: 'n' }, { dx: 7, dy: 7, type: 'p' },
+            { dx: 7, dy: -7, type: 'p' },  { dx: -7, dy: 7, type: 'n' }
+        ];
+
+        // Cập nhật kích thước Canvas sắc nét theo thiết bị (Retina/HiDPI)
+        function resizeCanvas() {
+            const rect = container.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // Vẽ một khung hình của nguyên tử Oxy
+        function drawBohrModel() {
+            const rect = container.getBoundingClientRect();
+            const width = rect.width;
+            const height = rect.height;
+            const cx = width / 2;
+            const cy = height / 2;
+
+            // Bán kính các quỹ đạo tỷ lệ theo khung hình
+            const maxRadius = Math.min(width, height) * 0.42;
+            const r1 = maxRadius * 0.52; // Lớp K (2e)
+            const r2 = maxRadius * 0.96; // Lớp L (6e)
+
+            ctx.clearRect(0, 0, width, height);
+
+            // Hiệu ứng hào quang trung tâm
+            const radialGlow = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxRadius * 1.1);
+            radialGlow.addColorStop(0, 'rgba(6, 182, 212, 0.16)');
+            radialGlow.addColorStop(0.5, 'rgba(14, 165, 233, 0.04)');
+            radialGlow.addColorStop(1, 'rgba(2, 6, 23, 0)');
+            ctx.fillStyle = radialGlow;
+            ctx.fillRect(0, 0, width, height);
+
+            // Vẽ 2 vòng quỹ đạo electron
+            [r1, r2].forEach((radius, idx) => {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.strokeStyle = idx === 0 ? 'rgba(56, 189, 248, 0.35)' : 'rgba(34, 211, 238, 0.28)';
+                ctx.lineWidth = 1.5;
+                ctx.setLineDash([4, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Hiển thị nhãn lớp vỏ (n=1, n=2)
+                if (showLabels) {
+                    ctx.font = '600 10px Inter, sans-serif';
+                    ctx.fillStyle = 'rgba(148, 163, 184, 0.85)';
+                    ctx.textAlign = 'center';
+                    const labelText = idx === 0 ? 'Lớp K (2e⁻)' : 'Lớp L (6e⁻)';
+                    ctx.fillText(labelText, cx, cy - radius - 6);
+                }
+            });
+
+            // Vẽ Hạt nhân (8 Proton & 8 Neutron)
+            const scaleNucleus = Math.max(0.75, width / 340);
+            nucleons.forEach(nuc => {
+                const nx = cx + nuc.dx * scaleNucleus;
+                const ny = cy + nuc.dy * scaleNucleus;
+                const nRadius = 5.2 * scaleNucleus;
+
+                ctx.beginPath();
+                ctx.arc(nx, ny, nRadius, 0, Math.PI * 2);
+                if (nuc.type === 'p') {
+                    ctx.fillStyle = '#f43f5e'; // Proton màu đỏ hồng
+                } else {
+                    ctx.fillStyle = '#94a3b8'; // Neutron màu xám bạc
+                }
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.7)';
+                ctx.stroke();
+            });
+
+            // Hàm vẽ từng Electron phát sáng
+            function drawElectron(x, y) {
+                // Hào quang electron
+                const eGlow = ctx.createRadialGradient(x, y, 1, x, y, 11);
+                eGlow.addColorStop(0, 'rgba(34, 211, 238, 0.9)');
+                eGlow.addColorStop(1, 'rgba(34, 211, 238, 0)');
+                ctx.fillStyle = eGlow;
+                ctx.beginPath();
+                ctx.arc(x, y, 11, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Lõi hạt electron
+                ctx.beginPath();
+                ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+                ctx.fillStyle = '#ecfeff';
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = '#06b6d4';
+                ctx.stroke();
+            }
+
+            // Vẽ 2 Electron lớp trong (Lớp K)
+            for (let i = 0; i < 2; i++) {
+                const theta = angleShell1 + (i * Math.PI);
+                const ex = cx + Math.cos(theta) * r1;
+                const ey = cy + Math.sin(theta) * r1;
+                drawElectron(ex, ey);
+            }
+
+            // Vẽ 6 Electron lớp ngoài (Lớp L)
+            for (let i = 0; i < 6; i++) {
+                const theta = angleShell2 + (i * (Math.PI * 2) / 6);
+                const ex = cx + Math.cos(theta) * r2;
+                const ey = cy + Math.sin(theta) * r2;
+                drawElectron(ex, ey);
+            }
+        }
+
+        // Vòng lặp chuyển động mượt mà
+        function animateBohr() {
+            if (isAnimating) {
+                angleShell1 += 0.022 * speedMultiplier;
+                angleShell2 -= 0.013 * speedMultiplier;
+            }
+            drawBohrModel();
+            requestAnimationFrame(animateBohr);
+        }
+
+        // Các nút điều khiển mô hình Bohr
+        const toggleAnimBtn = document.getElementById('toggle-anim-btn');
+        const toggleLabelsBtn = document.getElementById('toggle-labels-btn');
+        const speedSlider = document.getElementById('speed-slider');
+
+        toggleAnimBtn.addEventListener('click', () => {
+            isAnimating = !isAnimating;
+            toggleAnimBtn.textContent = isAnimating ? 'Tạm dừng' : 'Tiếp tục';
+            toggleAnimBtn.classList.toggle('bg-cyan-500', isAnimating);
+            toggleAnimBtn.classList.toggle('bg-emerald-400', !isAnimating);
+        });
+
+        toggleLabelsBtn.addEventListener('click', () => {
+            showLabels = !showLabels;
+            toggleLabelsBtn.textContent = showLabels ? 'Ẩn nhãn lớp' : 'Hiện nhãn lớp';
+        });
+
+        speedSlider.addEventListener('input', (e) => {
+            speedMultiplier = parseFloat(e.target.value);
+        });
+
+        // ==========================================
+        // 3. CHUYỂN ĐỔI CÁC DẠNG THÙ HÌNH (O2 & O3)
+        // ==========================================
+        const allotropeData = {
+            o2: {
+                title: 'Dioxy (O₂) — Khí Oxy Thông Thường',
+                desc: 'Là dạng thù hình bền vững nhất của nguyên tố Oxy ở điều kiện thường, chiếm khoảng 20.95% thể tích khí quyển Trái Đất. Phân tử gồm hai nguyên tử Oxy liên kết cộng hóa trị với nhau.',
+                badge: 'Cấu trúc thẳng • Độ dài liên kết 121 pm',
+                svg: `
+                    <svg viewBox="0 0 240 120" class="w-full h-auto">
+                        <defs>
+                            <radialGradient id="atomGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#67e8f9"/>
+                                <stop offset="60%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#0f172a"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Liên kết đôi -->
+                        <line x1="75" y1="53" x2="165" y2="53" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="75" y1="67" x2="165" y2="67" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Nguyên tử O trái -->
+                        <circle cx="75" cy="60" r="28" fill="url(#atomGrad)" stroke="#bae6fd" stroke-width="1.5"/>
+                        <text x="75" y="66" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="18">O</text>
+                        <!-- Nguyên tử O phải -->
+                        <circle cx="165" cy="60" r="28" fill="url(#atomGrad)" stroke="#bae6fd" stroke-width="1.5"/>
+                        <text x="165" y="66" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="18">O</text>
+                    </svg>
+                `,
+                specs: [
+                    { label: 'Màu sắc & Mùi', value: 'Không màu, không mùi' },
+                    { label: 'Độ bền & Hoạt tính', value: 'Bền vững, cần nhiệt độ để khơi mào phản ứng' },
+                    { label: 'Vai trò chính', value: 'Hô hấp sinh vật, duy trì sự cháy' },
+                    { label: 'Nhiệt độ sôi', value: '-182.96 °C' }
+                ]
+            },
+            o3: {
+                title: 'Ozone (O₃) — Lá Chắn Tầng Bình Lưu',
+                desc: 'Là dạng thù hình gồm 3 nguyên tử Oxy tạo thành cấu trúc gấp khúc (góc liên kết 116.8°). Ở tầng bình lưu (độ cao 15-35 km), tầng Ozone hấp thụ tới 97-99% bức xạ tia cực tím (UV) có hại từ Mặt Trời.',
+                badge: 'Cấu trúc gấp khúc 116.8° • Độ dài 127.8 pm',
+                svg: `
+                    <svg viewBox="0 0 240 140" class="w-full h-auto">
+                        <defs>
+                            <radialGradient id="ozoneGrad" cx="35%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#a5f3fc"/>
+                                <stop offset="55%" stop-color="#0ea5e9"/>
+                                <stop offset="100%" stop-color="#1e3a8a"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Liên kết cộng hưởng -->
+                        <line x1="120" y1="42" x2="62" y2="98" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="120" y1="42" x2="178" y2="98" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="112" y1="36" x2="54" y2="92" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3"/>
+                        <line x1="128" y1="36" x2="186" y2="92" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3"/>
+                        <!-- Nguyên tử đỉnh -->
+                        <circle cx="120" cy="42" r="24" fill="url(#ozoneGrad)" stroke="#e0f2fe" stroke-width="1.5"/>
+                        <text x="120" y="48" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="16">O</text>
+                        <!-- Nguyên tử trái -->
+                        <circle cx="62" cy="98" r="24" fill="url(#ozoneGrad)" stroke="#e0f2fe" stroke-width="1.5"/>
+                        <text x="62" y="104" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="16">O</text>
+                        <!-- Nguyên tử phải -->
+                        <circle cx="178" cy="98" r="24" fill="url(#ozoneGrad)" stroke="#e0f2fe" stroke-width="1.5"/>
+                        <text x="178" y="104" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-weight="bold" font-size="16">O</text>
+                        <!-- Nhãn góc -->
+                        <text x="120" y="84" text-anchor="middle" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="11">116.8°</text>
+                    </svg>
+                `,
+                specs: [
+                    { label: 'Màu sắc & Mùi', value: 'Khí màu xanh nhạt, mùi hắc đặc trưng' },
+                    { label: 'Tính chất hóa học', value: 'Tính oxy hóa cực mạnh (mạnh hơn cả O₂)' },
+                    { label: 'Vai trò chính', value: 'Chắn tia UV tầng bình lưu, khử trùng nước' },
+                    { label: 'Nhiệt độ sôi', value: '-111.9 °C' }
+                ]
+            }
+        };
+
+        function selectAllotrope(type) {
+            const data = allotropeData[type];
+            const btnO2 = document.getElementById('btn-o2');
+            const btnO3 = document.getElementById('btn-o3');
+
+            if (type === 'o2') {
+                btnO2.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500 text-slate-950 transition-all cursor-pointer';
+                btnO3.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+            } else {
+                btnO3.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-cyan-500 text-slate-950 transition-all cursor-pointer';
+                btnO2.className = 'px-4 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+            }
+
+            document.getElementById('allotrope-svg-container').innerHTML = data.svg;
+            document.getElementById('allotrope-formula-badge').textContent = data.badge;
+            document.getElementById('allotrope-title').textContent = data.title;
+            document.getElementById('allotrope-desc').textContent = data.desc;
+
+            const gridEl = document.getElementById('allotrope-grid');
+            gridEl.innerHTML = data.specs.map(spec => `
+                <div class="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
+                    <span class="text-xs text-slate-400 block">${spec.label}</span>
+                    <span class="text-sm font-semibold text-white">${spec.value}</span>
+                </div>
+            `).join('');
+        }
+
+        // Khởi tạo khi trang tải xong
+        window.onload = function() {
+            resizeCanvas();
+            animateBohr();
+            selectAllotrope('o2');
+        };
+    </script>
+</body>
+</html>
